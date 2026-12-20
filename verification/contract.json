@@ -1,0 +1,8 @@
+{
+  "scope": "令牌桶访问配额限流器：单调时钟补充、突发容量封顶、按权重扣减与精确 retry_after_sec 计算。",
+  "domain": "容量、补充速率、时间推进、请求开销及桶空后的重试等待时间组合。",
+  "mutant": [
+    "bucket.tokens < cost",
+    "bucket.tokens <= cost"
+  ]
+}
