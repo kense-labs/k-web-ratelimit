@@ -1,6 +1,6 @@
 # k-web-ratelimit
 
-K0450 · 访问配额 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0450 · 访问配额 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 令牌桶访问配额限流器：单调时钟补充、突发容量封顶、按权重扣减与精确 retry_after_sec 计算。
 
@@ -11,7 +11,7 @@ K0450 · 访问配额 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_ratelimit;`：
 
 ```sh
-k add kense-labs/k-web-ratelimit --version "^0.1.0"
+k add kense-labs/k-web-ratelimit --version "^0.1.1"
 k lock
 k audit
 ```
