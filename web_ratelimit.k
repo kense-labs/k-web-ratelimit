@@ -1,6 +1,6 @@
 namespace web_ratelimit;
 import std;
-import .internal.core;
+import .internal.web_ratelimit_core;
 
 struct TokenBucket {
     capacity:       i64 = 10,
@@ -40,12 +40,12 @@ fn allow_request(bucket: TokenBucket&, now_sec: i64, cost: i64) -> RateResult {
         return RateResult { ok: false, rc: 2, remaining: bucket.tokens, retry_after_sec: 0 };
     }
     let elapsed = now_sec - bucket.last_sec;
-    bucket.tokens = core::refill_amount(elapsed, bucket.refill_per_sec, bucket.capacity, bucket.tokens);
+    bucket.tokens = web_ratelimit_core::refill_amount(elapsed, bucket.refill_per_sec, bucket.capacity, bucket.tokens);
     bucket.last_sec = now_sec;
 
     if bucket.tokens < cost {
         let deficit = cost - bucket.tokens;
-        let wait = core::ceil_div(deficit, bucket.refill_per_sec);
+        let wait = web_ratelimit_core::ceil_div(deficit, bucket.refill_per_sec);
         return RateResult { ok: false, rc: 3, remaining: bucket.tokens, retry_after_sec: wait };
     }
     bucket.tokens -= cost;

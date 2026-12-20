@@ -1,4 +1,4 @@
-namespace core;
+namespace web_ratelimit_core;
 import std;
 
 fn ceil_div(num: i64, den: i64) -> i64 {
