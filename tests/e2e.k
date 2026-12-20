@@ -22,5 +22,12 @@ fn main() {
     // 03: isolated replay
     var b2 = web_ratelimit::new_bucket(4, 1, 0);
     assert(web_ratelimit::allow_request(b2, 10, 4).ok && b2.tokens == 0);
+    // diagnostic coverage
+    assert(web_ratelimit::ratelimit_diagnostic(0) == "ok");
+    assert(web_ratelimit::ratelimit_diagnostic(1) == "invalid_request_cost");
+    assert(web_ratelimit::ratelimit_diagnostic(2) == "clock_regression_rejected");
+    assert(web_ratelimit::ratelimit_diagnostic(3) == "rate_limit_exceeded");
+    assert(web_ratelimit::ratelimit_diagnostic(99) == "unknown_ratelimit_error");
+    assert(web_ratelimit::ratelimit_diagnostic(-1) == "unknown_ratelimit_error");
     print("E2E OK");
 }
