@@ -16,7 +16,7 @@ struct RateResult {
     retry_after_sec: i64  = 0,
 }
 
-fn new_bucket(capacity: i64, refill_per_sec: i64, start_sec: i64) -> TokenBucket {
+inline fn new_bucket(capacity: i64, refill_per_sec: i64, start_sec: i64) -> TokenBucket {
     var cap = capacity;
     if cap < 1 { cap = 1; }
     var rate = refill_per_sec;
@@ -24,7 +24,7 @@ fn new_bucket(capacity: i64, refill_per_sec: i64, start_sec: i64) -> TokenBucket
     return TokenBucket { capacity: cap, refill_per_sec: rate, tokens: cap, last_sec: start_sec };
 }
 
-fn ratelimit_diagnostic(rc: i64) -> const u8[:] {
+inline fn ratelimit_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_request_cost"; }
     if rc == 2 { return "clock_regression_rejected"; }
@@ -32,7 +32,7 @@ fn ratelimit_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_ratelimit_error";
 }
 
-fn allow_request(bucket: TokenBucket&, now_sec: i64, cost: i64) -> RateResult {
+inline fn allow_request(bucket: TokenBucket&, now_sec: i64, cost: i64) -> RateResult {
     if cost <= 0 || cost > bucket.capacity {
         return RateResult { ok: false, rc: 1, remaining: bucket.tokens, retry_after_sec: 0 };
     }
